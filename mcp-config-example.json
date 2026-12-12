@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "poe2-filter-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/poe2-filter-mcp",
+        "run",
+        "poe2-filter-mcp"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "",
+        "POE2_THEME_URL": "https://Demonad112.github.io/poe2-filter-codex/themes/starter-themes.json"
+      }
+    }
+  }
+}

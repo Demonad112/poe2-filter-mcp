@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "poe2-filter-mcp"
+version = "1.0.0"
+description = "Standalone Model Context Protocol (MCP) server for Path of Exile 2 loot filters (v1.0.0+): fetch NeverSink releases, inspect taxonomy, validate PoE 2 syntax, apply RGBA themes, and diff filters."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Demonad112" }
+]
+keywords = ["path-of-exile-2", "poe2", "loot-filter", "mcp", "neversink", "fastmcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+poe2-filter-mcp = "poe2_filter_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Demonad112/poe2-filter-mcp"
+Repository = "https://github.com/Demonad112/poe2-filter-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/poe2_filter_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
